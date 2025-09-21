@@ -11,10 +11,16 @@
     <div id="app">
         <h1>欢迎来到日记系统</h1>
         <form id="login-form">
-            <label for="secret-code">为了验证你已经通过了Lighting的同意，请输入秘密代码：</label>
+            <label for="secret-code">为了验证你已经通过了Lighting的同意（或者你就是Lighting），请输入秘密代码：</label>
             <input type="password" id="secret-code" name="secret-code" required>
             <button type="submit">登录</button>
         </form>
+        <div id="diary-panel" style="display:none;">
+            <h2>我的日记</h2>
+            <div id="diary-list">
+                <!-- 日记列表将通过JavaScript动态加载 -->
+            </div>
+        </div>
         <div id="admin-panel" style="display:none;">
             <h2>后台管理</h2>
             <button id="change-code">变换秘密代码</button>

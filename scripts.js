@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
     const adminPanel = document.getElementById('admin-panel');
+    const diaryPanel = document.getElementById('diary-panel');
+    const diaryList = document.getElementById('diary-list');
     const changeCodeButton = document.getElementById('change-code');
     const newCodeDisplay = document.getElementById('new-code');
 
@@ -12,6 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const expiration = parseInt(localStorage.getItem('sessionExpiration'), 10);
         if (Date.now() < expiration) {
             adminPanel.style.display = 'block';
+            diaryPanel.style.display = 'block';
+            loadDiaries();
             extendSession();
         } else {
             localStorage.removeItem('isLoggedIn');
@@ -28,6 +32,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (encryptedCode && await verifyCode(secretCode, encryptedCode)) {
             alert('登录成功！');
             adminPanel.style.display = 'block';
+            diaryPanel.style.display = 'block';
+            loadDiaries();
             localStorage.setItem('isLoggedIn', 'true');
             extendSession();
         } else {
@@ -51,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sessionTimeout = setTimeout(() => {
             alert('登录时效已过，请重新登录！');
             adminPanel.style.display = 'none';
+            diaryPanel.style.display = 'none';
             localStorage.removeItem('isLoggedIn');
             localStorage.removeItem('sessionExpiration');
         }, 5 * 60 * 1000);
@@ -87,5 +94,41 @@ document.addEventListener('DOMContentLoaded', () => {
             new Uint8Array(cipher)
         );
         return decoder.decode(decryptedCode) === inputCode;
+    }
+
+    // 加载日记列表
+    function loadDiaries() {
+        // 这里应该是从服务器或本地存储加载日记列表
+        // 由于是静态网站，这里模拟一些日记数据
+        const diaries = [
+            { title: '示例日记', date: '2023-09-20', path: 'diaries/sample.md' }
+        ];
+
+        diaryList.innerHTML = '';
+        diaries.forEach(diary => {
+            const diaryItem = document.createElement('div');
+            diaryItem.className = 'diary-item';
+            diaryItem.innerHTML = `
+                <h3>${diary.title}</h3>
+                <p>日期：${diary.date}</p>
+                <button class="view-diary" data-path="${diary.path}">查看</button>
+            `;
+            diaryList.appendChild(diaryItem);
+        });
+
+        // 添加查看日记的事件监听
+        document.querySelectorAll('.view-diary').forEach(button => {
+            button.addEventListener('click', function() {
+                const path = this.getAttribute('data-path');
+                viewDiary(path);
+            });
+        });
+    }
+
+    // 查看日记内容
+    function viewDiary(path) {
+        // 在实际应用中，这里应该是从服务器或本地存储加载日记内容
+        // 由于是静态网站，这里模拟加载日记内容
+        alert('在实际应用中，这里会显示日记内容。路径：' + path);
     }
 });
