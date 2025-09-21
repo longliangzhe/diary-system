@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日记系统</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <h1>欢迎来到日记系统</h1>
+        <form id="login-form">
+            <label for="secret-code">为了验证你已经通过了Lighting的同意，请输入秘密代码：</label>
+            <input type="password" id="secret-code" name="secret-code" required>
+            <button type="submit">登录</button>
+        </form>
+        <div id="admin-panel" style="display:none;">
+            <h2>后台管理</h2>
+            <button id="change-code">变换秘密代码</button>
+            <p id="new-code" style="display:none;"></p>
+        </div>
+    </div>
+</body>
+</html>
